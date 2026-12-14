@@ -12,6 +12,9 @@ const config: Config = {
         "deep-red": "#B40000",
         "dark-cocoa": "#493632",
         "muted-cocoa": "#85645E",
+        wine: "#3A1014",
+        "hot-pink": "#D44A72",
+        "blush-card": "#FFE3E6",
         lavender: "#FFF5EB",
         mauve: "#E89AAF",
         lilac: "#EAD1C5",
@@ -30,6 +33,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-body)"],
         display: ["var(--font-display)"],
+        mono: ["DM Mono", "monospace"],
       },
       boxShadow: {
         soft: "0 12px 35px rgba(52, 45, 61, 0.07)",
