@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { --font-body: 'DM Sans', sans-serif; --font-display: 'Montserrat', sans-serif; }
+:root { --font-body: 'DM Sans', sans-serif; --font-display: 'Lora', serif; }
 * { box-sizing: border-box; }
 html { background: #fff5eb; }
 body { margin: 0; background: #fff5eb; color: #49343a; font-family: var(--font-body); }
 button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible { outline: 3px solid #9482df; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #b95f79; outline-offset: 3px; }
 .display { font-family: var(--font-display); }
 .eyebrow { color: #b95f79; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .card { border: 1px solid rgba(185, 95, 121, .13); border-radius: 26px; background: #fff5eb; box-shadow: 0 14px 34px rgba(185, 95, 121, .10); }

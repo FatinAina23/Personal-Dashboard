@@ -10,6 +10,7 @@ const config: Config = {
         lavender: "#C9B1D0",
         mauve: "#9C7BA9",
         lilac: "#E9DCE9",
+        "soft-lilac": "#E9DCE9",
         blush: "#F4C6D2",
         rose: "#E89AAF",
         berry: "#B95F79",
