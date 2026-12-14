@@ -1,2 +1,2 @@
-import { ComingSoon } from "@/components/coming-soon";
-export default function SettingsPage() { return <ComingSoon title="Settings" />; }
+import { AccountPage } from "@/components/account-page";
+export default AccountPage;
