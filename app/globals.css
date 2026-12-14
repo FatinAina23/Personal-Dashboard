@@ -12,7 +12,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #b95f79; outline-offs
 .display { font-family: var(--font-display); }
 .eyebrow { color: #b95f79; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .card { border: 1px solid rgba(185, 95, 121, .13); border-radius: 26px; background: #fff5eb; box-shadow: 0 14px 34px rgba(185, 95, 121, .10); }
-.card-lilac { background: #e9dce9; }
+.card-lilac { background: #fff5eb; }
 .card-blush { background: #f4c6d2; }
 .card-mint { background: #b9d0b9; }
 .card-sky { background: #b9d2e8; }
