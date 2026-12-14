@@ -1,2 +1,2 @@
-import { AccountPage } from "@/components/account-page";
-export default AccountPage;
+import { SharedSyncPage } from "@/components/shared-sync-page";
+export default SharedSyncPage;

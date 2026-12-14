@@ -5,5 +5,6 @@ export type Routine = { id: string; title: string; period: string; completed: bo
 export type Note = { id: string; body: string; created_at?: string; updated_at?: string };
 
 export const STORAGE_KEY = "get-that-done-phase-2a";
+export const SHARED_WORKSPACE_ID = "get-that-done-shared";
 export type WorkspaceData = { tasks: Task[]; events: CalendarEvent[]; routines: Routine[]; notes: Note[] };
 export const emptyWorkspace: WorkspaceData = { tasks: [], events: [], routines: [], notes: [] };

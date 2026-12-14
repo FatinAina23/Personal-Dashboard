@@ -1,0 +1,10 @@
+alter table public.tasks add column if not exists workspace_id text not null default 'get-that-done-shared';
+alter table public.calendar_events add column if not exists workspace_id text not null default 'get-that-done-shared';
+alter table public.routines add column if not exists workspace_id text not null default 'get-that-done-shared';
+alter table public.quick_notes add column if not exists workspace_id text not null default 'get-that-done-shared';
+alter table public.tasks alter column user_id drop not null;
+alter table public.calendar_events alter column user_id drop not null;
+alter table public.routines alter column user_id drop not null;
+alter table public.quick_notes alter column user_id drop not null;
+do $$ declare t text; begin foreach t in array array['tasks','calendar_events','routines','quick_notes'] loop execute format('drop policy if exists "Users manage own %1$s" on public.%1$s', t); execute format('drop policy if exists "Shared workspace access %1$s" on public.%1$s', t); execute format('create policy "Shared workspace access %1$s" on public.%1$s for all to anon, authenticated using (workspace_id = ''get-that-done-shared'') with check (workspace_id = ''get-that-done-shared'')', t); end loop; end $$;
+grant select, insert, update, delete on public.tasks, public.calendar_events, public.routines, public.quick_notes to anon;

@@ -1,0 +1,4 @@
+"use client";
+import { Cloud } from "lucide-react";
+import { Phase2Shell } from "@/components/phase2-shell";
+export function SharedSyncPage() { return <Phase2Shell><header><p className="eyebrow">Same link, shared workspace</p><h1 className="display mt-2 text-4xl font-extrabold tracking-tight text-dark-cocoa">Shared Sync</h1><p className="mt-2 text-sm text-muted-cocoa">Your tasks, events, routines, and notes are saved to the shared Supabase workspace and available from this link on desktop and phone.</p></header><section className="mt-8 max-w-xl rounded-[22px] border border-dark-cocoa/10 bg-warm-white p-6 shadow-[0_10px_28px_rgba(73,54,50,.05)]"><Cloud className="text-deep-red" size={25} /><h2 className="display mt-4 text-xl font-bold text-dark-cocoa">Sync is enabled</h2><p className="mt-2 text-sm leading-6 text-muted-cocoa">Open the same Vercel link on another device. Changes refresh automatically while the dashboard is open.</p></section></Phase2Shell>; }
