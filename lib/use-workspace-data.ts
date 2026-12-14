@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, SUPABASE_URL, SUPABASE_ANON_KEY } from "@/lib/supabase/client";
 import { emptyWorkspace, STORAGE_KEY, WorkspaceData } from "@/lib/workspace-types";
 import { sampleData } from "@/lib/sample-data";
 
-const hasSupabase = () => Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project"));
+const hasSupabase = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 async function syncRemote(supabase: ReturnType<typeof createClient>, userId: string, next: WorkspaceData) {
   const rows = { tasks: next.tasks, calendar_events: next.events, routines: next.routines, quick_notes: next.notes } as const;
   await Promise.all(Object.entries(rows).map(async ([table, values]) => {
