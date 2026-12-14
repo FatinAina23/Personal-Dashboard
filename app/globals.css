@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-body: 'DM Sans', sans-serif; --font-display: 'Montserrat', sans-serif; }
+* { box-sizing: border-box; }
+html { background: #fcfaf8; }
+body { margin: 0; background: #fcfaf8; color: #29272a; font-family: var(--font-body); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 3px solid #9482df; outline-offset: 3px; }
+.display { font-family: var(--font-display); }
+.eyebrow { color: #9482df; font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.card { border: 1px solid rgba(41, 39, 42, .06); border-radius: 24px; background: #fff; box-shadow: 0 12px 35px rgba(52, 45, 61, .07); }
+.nav-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) { .interactive { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; } .interactive:hover { transform: translateY(-2px); } }
