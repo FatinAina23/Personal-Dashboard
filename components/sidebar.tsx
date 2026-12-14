@@ -1,14 +1,25 @@
 "use client";
+
 import Link from "next/link";
-import { BarChart3, BookOpen, CalendarDays, CheckSquare, CircleDollarSign, Dumbbell, Flower2, Home, Settings, Sparkles, Target, X } from "lucide-react";
+import { BookOpen, CalendarDays, CheckSquare, CircleDollarSign, Dumbbell, Flower2, Home, House, PenLine, Settings, Sparkles, Target, X } from "lucide-react";
 
 const items = [
-  { label: "Overview", href: "/", icon: Home }, { label: "Goals", href: "/goals", icon: Target },
-  { label: "Tasks", href: "/tasks", icon: CheckSquare }, { label: "Calendar", href: "/calendar", icon: CalendarDays },
-  { label: "Habits", href: "/habits", icon: Sparkles }, { label: "Finances", href: "/finances", icon: CircleDollarSign },
-  { label: "Academics", href: "/academics", icon: BookOpen }, { label: "Fitness", href: "/fitness", icon: Dumbbell },
+  { label: "Overview", href: "/", icon: Home, color: "text-plum" },
+  { label: "Goals", href: "/goals", icon: Target, color: "text-plum" },
+  { label: "Tasks", href: "/tasks", icon: CheckSquare, color: "text-mauve" },
+  { label: "Calendar", href: "/calendar", icon: CalendarDays, color: "text-sky-700" },
+  { label: "Habits", href: "/habits", icon: Sparkles, color: "text-emerald-700" },
+  { label: "Finances", href: "/finances", icon: CircleDollarSign, color: "text-rose-700" },
+  { label: "Academics", href: "/academics", icon: BookOpen, color: "text-sky-700" },
+  { label: "Fitness", href: "/fitness", icon: Dumbbell, color: "text-emerald-700" },
+  { label: "First Home", href: "/first-home", icon: House, color: "text-amber-700" },
+  { label: "Content", href: "/content", icon: PenLine, color: "text-orange-700" },
 ];
-export function Brand() { return <div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-2xl bg-lavender text-[#7768C5]"><Flower2 size={22} strokeWidth={2.5} /></div><div><div className="display text-lg font-extrabold tracking-tight">bloom<span className="text-[#9482DF]">.</span></div><div className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted">your life, in full colour</div></div></div>; }
+
+export function Brand() {
+  return <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-[17px] bg-ivory text-plum shadow-sm"><Flower2 size={23} strokeWidth={2.5} /></div><div><div className="display text-xl font-extrabold tracking-tight text-plum">bloom<span className="text-mauve">.</span></div><div className="text-[10px] font-semibold uppercase tracking-[.16em] text-plum/65">your life, in full colour</div></div></div>;
+}
+
 export function Sidebar({ mobile = false, onClose }: { mobile?: boolean; onClose?: () => void }) {
-  return <aside className={`${mobile ? "fixed inset-y-0 left-0 z-40 w-[280px] shadow-2xl" : "hidden w-[250px] shrink-0 lg:block"} bg-white px-5 py-7`}><div className="flex items-start justify-between"><Brand />{mobile && <button aria-label="Close menu" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-xl text-muted hover:bg-cream"><X size={20} /></button>}</div><div className="mt-12 px-3 text-[11px] font-bold uppercase tracking-[.15em] text-[#B5AEB5]">Your space</div><nav className="mt-3 space-y-1">{items.map(({ label, href, icon: Icon }, index) => <Link key={label} href={href} onClick={onClose} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold ${index === 0 ? "bg-lavender text-[#6658AE]" : "text-muted hover:bg-cream hover:text-ink"}`}><Icon size={18} strokeWidth={index === 0 ? 2.4 : 2} />{label}{index > 4 && <span className="ml-auto rounded-full bg-cream px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#A59EA5]">soon</span>}</Link>)}</nav><div className="mt-10 border-t border-[#F1EDF0] pt-5"><Link href="/settings" onClick={onClose} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-muted hover:bg-cream hover:text-ink"><Settings size={18} />Settings</Link></div><div className="mt-8 rounded-2xl bg-mint p-4"><div className="mb-2 grid h-8 w-8 place-items-center rounded-xl bg-white text-[#5B9A7C]"><Flower2 size={16} /></div><p className="display text-sm font-bold leading-snug">Small steps<br />still bloom.</p><p className="mt-2 text-xs leading-relaxed text-[#5B7668]">A gentle reminder for your day.</p></div></aside>;
+  return <aside className={`${mobile ? "fixed inset-y-0 left-0 z-40 w-[290px] shadow-2xl" : "hidden w-[270px] shrink-0 lg:block"} bg-lavender px-5 py-7`}><div className="flex items-start justify-between"><Brand />{mobile && <button aria-label="Close menu" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-xl text-plum/70 hover:bg-ivory"><X size={20} /></button>}</div><div className="mt-8 flex items-center gap-3 rounded-2xl bg-ivory/75 p-3"><div className="grid h-10 w-10 place-items-center rounded-full bg-blush text-rose-800">A</div><div className="min-w-0"><p className="truncate text-sm font-bold text-plum">Anne’s space</p><p className="text-xs text-plum/60">growing gently</p></div><Sparkles size={15} className="ml-auto text-mauve" /></div><div className="mt-8 px-3 text-[11px] font-bold uppercase tracking-[.16em] text-plum/55">Your space</div><nav className="nav-scroll mt-3 max-h-[calc(100vh-390px)] space-y-1 overflow-y-auto pr-1">{items.map(({ label, href, icon: Icon, color }, index) => <Link key={label} href={href} onClick={onClose} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${index === 0 ? "bg-ivory text-plum shadow-sm" : "text-plum/75 hover:bg-ivory/70 hover:text-plum"}`}><Icon size={18} className={index === 0 ? "text-mauve" : color} strokeWidth={index === 0 ? 2.4 : 2} />{label}{index > 7 && <span className="ml-auto rounded-full bg-ivory/80 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-plum/55">soon</span>}</Link>)}</nav><div className="mt-5 border-t border-plum/15 pt-4"><Link href="/settings" onClick={onClose} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-plum/75 transition hover:bg-ivory/70 hover:text-plum"><Settings size={18} />Settings</Link></div><div className="mt-5 rounded-2xl bg-mauve p-4 text-plum shadow-sm"><div className="mb-3 grid h-8 w-8 place-items-center rounded-xl bg-ivory/70"><Flower2 size={16} /></div><p className="display text-sm font-bold leading-snug">Small steps<br />still bloom.</p><p className="mt-2 text-xs leading-relaxed text-plum/70">A gentle reminder for your day.</p></div></aside>;
 }

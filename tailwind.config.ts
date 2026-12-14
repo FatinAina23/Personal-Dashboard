@@ -5,14 +5,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#29272A",
-        muted: "#7F797F",
-        lavender: "#E8E2FF",
-        blush: "#FBE4E8",
-        mint: "#DDF2E9",
-        sky: "#DDEEFF",
-        butter: "#FFF0B8",
-        cream: "#FCFAF8",
+        ink: "#513B59",
+        muted: "#826E83",
+        lavender: "#C9B1D0",
+        mauve: "#9C7BA9",
+        lilac: "#E8D9E8",
+        blush: "#E7B8C8",
+        mint: "#B8D8C8",
+        sky: "#B9CEE8",
+        butter: "#F3D994",
+        cream: "#F4E9DD",
+        ivory: "#FAF0E8",
+        plum: "#84668E",
+        peach: "#F1C6AE",
       },
       fontFamily: {
         sans: ["var(--font-body)"],
