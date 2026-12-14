@@ -8,9 +8,10 @@ import { sampleData } from "@/lib/sample-data";
 const hasSupabase = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 async function syncRemote(supabase: ReturnType<typeof createClient>, userId: string, next: WorkspaceData) {
   const rows = { tasks: next.tasks, calendar_events: next.events, routines: next.routines, quick_notes: next.notes } as const;
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   await Promise.all(Object.entries(rows).map(async ([table, values]) => {
     await supabase.from(table).delete().eq("user_id", userId);
-    if (values.length) await supabase.from(table).insert(values.map((value) => ({ ...value, user_id: userId })));
+    if (values.length) await supabase.from(table).insert(values.map((value) => { const { id, ...rest } = value; return { ...(uuid.test(id) ? { id } : {}), ...rest, user_id: userId }; }));
   }));
 }
 
