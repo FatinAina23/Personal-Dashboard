@@ -1,5 +1,5 @@
 export const sampleData = {
-  greeting: "Good morning, Anne",
+  greeting: "Hello, Fatin! ♡",
   priorities: [
     { label: "Send project proposal", time: "9:30 AM", tone: "lavender" },
     { label: "Plan this week’s meals", time: "11:00 AM", tone: "mint" },

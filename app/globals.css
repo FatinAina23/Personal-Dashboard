@@ -5,19 +5,19 @@
 
 :root { --font-body: 'DM Sans', sans-serif; --font-display: 'Montserrat', sans-serif; }
 * { box-sizing: border-box; }
-html { background: #f4e9dd; }
-body { margin: 0; background: #f4e9dd; color: #513b59; font-family: var(--font-body); }
+html { background: #fff5eb; }
+body { margin: 0; background: #fff5eb; color: #49343a; font-family: var(--font-body); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline: 3px solid #9482df; outline-offset: 3px; }
 .display { font-family: var(--font-display); }
-.eyebrow { color: #84668e; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.card { border: 1px solid rgba(132, 102, 142, .12); border-radius: 26px; background: #faF0e8; box-shadow: 0 14px 34px rgba(132, 102, 142, .10); }
-.card-lilac { background: #e8d9e8; }
-.card-blush { background: #e7b8c8; }
-.card-mint { background: #b8d8c8; }
-.card-sky { background: #b9cee8; }
-.card-butter { background: #f3d994; }
-.card-peach { background: #f1c6ae; }
-.planner-grid { background-image: radial-gradient(rgba(132, 102, 142, .16) 1px, transparent 1px); background-size: 18px 18px; }
+.eyebrow { color: #b95f79; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.card { border: 1px solid rgba(185, 95, 121, .13); border-radius: 26px; background: #fff5eb; box-shadow: 0 14px 34px rgba(185, 95, 121, .10); }
+.card-lilac { background: #e9dce9; }
+.card-blush { background: #f4c6d2; }
+.card-mint { background: #b9d0b9; }
+.card-sky { background: #b9d2e8; }
+.card-butter { background: #f3d995; }
+.card-peach { background: #ead1c5; }
+.planner-grid { background-image: radial-gradient(rgba(185, 95, 121, .16) 1px, transparent 1px); background-size: 18px 18px; }
 .nav-scroll::-webkit-scrollbar { display: none; }
-@media (prefers-reduced-motion: no-preference) { .interactive { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; } .interactive:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(132, 102, 142, .15); } }
+@media (prefers-reduced-motion: no-preference) { .interactive { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; } .interactive:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(185, 95, 121, .15); } }
