@@ -46,12 +46,8 @@ export function useWorkspaceData() {
       // Keep the browser copy when the project has not received the migration yet,
       // or when a write failed. This prevents a refresh from appearing to erase data.
       const remote = { tasks: tasks.data ?? [], events: events.data ?? [], routines: routines.data ?? [], notes: notes.data ?? [] };
-      if (hadLocalData && !remoteHasError) {
-        const merge = <T extends { id: string }>(localItems: T[], remoteItems: T[]) => [...localItems, ...remoteItems.filter(remoteItem => !localItems.some(localItem => localItem.id === remoteItem.id))];
-        local = normaliseWorkspace({ tasks: merge(local.tasks, remote.tasks), events: merge(local.events, remote.events), routines: merge(local.routines, remote.routines), notes: merge(local.notes, remote.notes) });
-        try { await syncRemote(supabase, local); localStorage.setItem(STORAGE_KEY, JSON.stringify(local)); } catch (error) { console.error("Workspace sync failed", error); }
-      }
-      if (active) { setData(!hadLocalData && remoteHasData && !remoteHasError ? remote : local); setReady(true); }
+      if (!remoteHasData && !remoteHasError) { local = normaliseWorkspace(local); try { await syncRemote(supabase, local); localStorage.setItem(STORAGE_KEY, JSON.stringify(local)); } catch (error) { console.error("Workspace sync failed", error); } }
+      if (active) { setData(remoteHasData && !remoteHasError ? remote : local); setReady(true); }
     };
     load(); return () => { active = false; };
   }, []);
