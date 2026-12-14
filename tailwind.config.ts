@@ -5,8 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#49343A",
-        muted: "#76535C",
+        ink: "#493632",
+        muted: "#85645E",
+        "warm-white": "#FFFCF8",
+        "butter-cream": "#FFF1D6",
+        "deep-red": "#B40000",
+        "dark-cocoa": "#493632",
+        "muted-cocoa": "#85645E",
         lavender: "#FFF5EB",
         mauve: "#E89AAF",
         lilac: "#EAD1C5",
@@ -17,9 +22,9 @@ const config: Config = {
         mint: "#B9D0B9",
         sky: "#B9D2E8",
         butter: "#F3D995",
-        cream: "#FFF5EB",
-        ivory: "#FFF5EB",
-        plum: "#49343A",
+        cream: "#FFFCF8",
+        ivory: "#FFF1D6",
+        plum: "#493632",
         peach: "#EAD1C5",
       },
       fontFamily: {
