@@ -1,2 +1,2 @@
-import { DashboardHome } from "@/components/dashboard-home";
-export default function Home() { return <DashboardHome />; }
+import { DashboardHomeOrdered } from "@/components/dashboard-home-ordered";
+export default function Home() { return <DashboardHomeOrdered />; }
