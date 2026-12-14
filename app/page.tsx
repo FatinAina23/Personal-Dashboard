@@ -1,2 +1,2 @@
-import { DashboardConnected } from "@/components/dashboard-connected";
-export default function Home() { return <DashboardConnected />; }
+import { DashboardHome } from "@/components/dashboard-home";
+export default function Home() { return <DashboardHome />; }
