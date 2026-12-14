@@ -1,2 +1,2 @@
-import { ComingSoon } from "@/components/coming-soon";
-export default function TasksPage() { return <ComingSoon title="Tasks" />; }
+import { TasksPage } from "@/components/phase2-pages";
+export default TasksPage;

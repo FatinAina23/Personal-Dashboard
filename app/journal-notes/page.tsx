@@ -1,2 +1,2 @@
-import { ComingSoon } from "@/components/coming-soon";
-export default function JournalNotesPage() { return <ComingSoon title="Journal & Notes" />; }
+import { NotesPage } from "@/components/phase2-pages";
+export default NotesPage;

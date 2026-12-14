@@ -1,2 +1,2 @@
-import { ComingSoon } from "@/components/coming-soon";
-export default function CalendarPage() { return <ComingSoon title="Calendar" />; }
+import { CalendarPageGrid } from "@/components/calendar-page-grid";
+export default CalendarPageGrid;
